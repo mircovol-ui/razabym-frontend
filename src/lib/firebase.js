@@ -2,24 +2,21 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
-/* -------------------------------
-   Configurazione Firebase
-   ⚠️ ATTENZIONE: la chiave API 
-   NON deve stare hardcoded.
-   Prendiamola da .env
--------------------------------- */
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: "razabym-1d9a5.firebaseapp.com",
-  projectId: "razabym-1d9a5",
-  storageBucket: "razabym-1d9a5.appspot.com",
-  messagingSenderId: "412299445195",
-  appId: "1:412299445195:web:704a84bd5be1fe0949ec4e"
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 // Inizializza Firebase
 const app = initializeApp(firebaseConfig);
 
-// Esporta servizi Auth
-export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
+// Auth + provider Google
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+export { auth, googleProvider };
+
