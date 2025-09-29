@@ -2,6 +2,7 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
+// Configurazione letta dalle variabili .env
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -14,9 +15,10 @@ const firebaseConfig = {
 // Inizializza Firebase
 const app = initializeApp(firebaseConfig);
 
-// Auth + provider Google
+// Autenticazione + provider Google
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
+// ✅ esporta entrambi!
 export { auth, googleProvider };
 
