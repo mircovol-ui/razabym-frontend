@@ -1,0 +1,269 @@
+/* src/styles/bazar.css */
+
+/* ===========================
+   LAYOUT GENERALE BAZAR
+=========================== */
+.bazar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+.bazar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.bazar-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4a148c; /* viola */
+}
+
+/* ===========================
+   TOOLBAR: ricerca + filtri
+=========================== */
+.bazar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.bazar-toolbar input,
+.bazar-toolbar select {
+  height: 40px;
+  padding: 0 0.8rem;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+}
+
+.bazar-toolbar input:focus,
+.bazar-toolbar select:focus {
+  outline: none;
+  border-color: #7b1fa2;
+  box-shadow: 0 0 0 2px rgba(123, 31, 162, 0.2);
+}
+
+/* ===========================
+   CARD OGGETTO
+=========================== */
+.bazar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.bazar-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+}
+
+.bazar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* --- NOVITÀ: Dissolvenza oggetti non selezionati --- */
+.bazar-card.dimmed {
+  opacity: 0.3;
+}
+
+/* ===========================
+   IMAGEBOX
+=========================== */
+.bazar-imagebox {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bazar-imagebox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===========================
+   CONTENUTO DELLA CARD
+=========================== */
+.bazar-content {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bazar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  color: #222;
+}
+
+.bazar-owner {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 0.8rem;
+}
+
+/* ===========================
+   BADGE STATO
+=========================== */
+.badge-status {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.badge-baratto {
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
+  color: #fff;
+}
+
+.badge-dono {
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  color: #fff;
+}
+
+.badge-riparare {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #222;
+}
+
+/* ===========================
+   BOTTONI
+=========================== */
+.bazar-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.bazar-btn {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.bazar-btn.add {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.bazar-btn.add:hover {
+  background: #e5e7eb;
+}
+
+.bazar-btn.interest {
+  background: linear-gradient(135deg, #6a1b9a, #ab47bc);
+  color: #fff;
+}
+
+.bazar-btn.interest:hover {
+  background: linear-gradient(135deg, #4a148c, #8e24aa);
+}
+
+/* ===========================
+   DATA PUBBLICAZIONE
+=========================== */
+.bazar-date {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: #999;
+}
+
+/* ===========================
+   BARRA SELEZIONE IN BASSO
+=========================== */
+.selection-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+}
+
+.selection-bar p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.selection-bar button {
+  height: 36px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.selection-bar .clear-btn {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.selection-bar .clear-btn:hover {
+  background: #e5e7eb;
+}
+
+.selection-bar .send-btn {
+  background: linear-gradient(135deg, #f57c00, #fbc02d);
+  color: #fff;
+}
+
+.selection-bar .send-btn:hover {
+  background: linear-gradient(135deg, #ef6c00, #f9a825);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  .bazar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bazar-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .selection-bar {
+    left: 0.5rem;
+    right: 0.5rem;
+    max-width: none;
+  }
+}

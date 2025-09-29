@@ -1,0 +1,62 @@
+/* Banner più snello */
+.rz-banner { margin: 0 -12px 10px; padding: 10px 12px; }
+.rz-banner h1 { font-size: 22px; }
+.rz-sub { font-size: 12px; }
+
+/* Chip/pulsanti più piccoli nel banner */
+.rz-banner .rz-chip,
+.rz-banner .btn-ghost.btn-xs,
+.rz-banner .btn-brand.btn-xs { padding: 6px 10px; font-size: 12px; }
+
+/* Griglia compatta */
+.bz-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+/* Card più piccola e con ombra leggera */
+.bz-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.bz-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.bz-card.is-dim { opacity: .55; }
+
+/* Box immagine con proporzione 4:3 (meno “enorme”) */
+.bz-imgbox {
+  position: relative;
+  background: #f3f4f6;
+  aspect-ratio: 4 / 3;
+}
+.bz-imgbox .bz-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+
+/* Badge stato più piccolo */
+.bz-imgbox > span {
+  position: absolute; top: 6px; left: 6px;
+  font-size: 11px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.05);
+}
+
+/* Corpo card più stretto */
+.bz-card > div:last-child { padding: 8px; }
+.bz-card .btn-ghost.btn-xs,
+.bz-card .btn-brand.btn-xs { padding: 6px 8px; font-size: 12px; border-radius: 8px; }
+.bz-card .rz-chip { padding: 2px 8px; font-size: 11px; }
+
+/* Titolo e righe compatte */
+.bz-card [style*="font-weight:800"] { font-size: 14px; }
+.bz-card .bz-meta { font-size: 12px; color: #6b7280; }
+
+/* Tray baratto: dimensioni più contenute */
+@media (min-width: 801px) {
+  .rz-banner__grid { max-width: 1120px; }
+}

@@ -1,0 +1,71 @@
+/* --- Add Item – layout & look --- */
+.rz-add { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+.rz-add h1, .rz-add h2 {
+  margin: 0 0 14px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+.rz-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 2px 6px rgba(0,0,0,.03);
+}
+
+.rz-add__grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 16px;
+}
+
+.rz-add__form { display: grid; gap: 12px; }
+
+.rz-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.rz-field input[type="text"],
+.rz-field input[type="number"],
+.rz-field input[type="file"],
+.rz-field select,
+.rz-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+.rz-field textarea { min-height: 90px; resize: vertical; }
+
+.rz-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rz-actions { display: flex; gap: 10px; margin-top: 4px; }
+.btn-primary {
+  background: #111827; color: #fff; border: 1px solid #111827;
+  padding: 10px 14px; border-radius: 10px; font-weight: 800; cursor: pointer;
+}
+.btn-ghost {
+  background: #fff; color: #111827; border: 1px solid #e5e7eb;
+  padding: 10px 14px; border-radius: 10px; font-weight: 800; cursor: pointer;
+}
+.btn-primary:disabled, .btn-ghost:disabled { opacity: .6; cursor: default; }
+
+.rz-side { display: grid; gap: 12px; }
+.rz-side .rz-tip { font-size: 12px; color: #6b7280; }
+
+@media (max-width: 980px) {
+  .rz-add__grid { grid-template-columns: 1fr; }
+}

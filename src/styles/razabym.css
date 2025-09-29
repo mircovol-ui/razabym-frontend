@@ -1,0 +1,542 @@
+/* =======================
+   Razabym Global Styles
+   ======================= */
+
+/* Reset + base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body {
+  font-family: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  background: #fafafa;
+  color: #111827;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+
+/* Spazio per bottom nav fissa */
+.rz-main {
+  padding: 16px;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Palette brand */
+:root {
+  --rz-violet: #6d28d9;
+  --rz-pink: #ec4899;
+  --rz-orange: #f59e0b;
+  --rz-green: #16a34a;
+  --rz-gray: #6b7280;
+  --rz-danger: #dc2626;
+  --rz-surface: #ffffff;
+  --rz-border: #e5e7eb;
+}
+
+/* Header / navbar */
+header, .rz-header {
+  background: #111827;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+.rz-header a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 500;
+}
+.rz-header a:hover { color: var(--rz-orange); }
+
+/* Bottoni */
+.rz-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .06s ease, opacity .2s ease, background .2s ease;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.rz-btn:active { transform: translateY(1px); }
+.rz-btn--primary {
+  background: linear-gradient(90deg, var(--rz-violet), var(--rz-pink));
+  color: #ffffff;
+}
+.rz-btn--primary:hover { opacity: 0.92; }
+.rz-btn--secondary {
+  background: #ffffff;
+  border: 1px solid var(--rz-gray);
+  color: var(--rz-gray);
+}
+.rz-btn--secondary:hover { background: #f3f4f6; }
+.rz-btn--danger {
+  background: #fee2e2;
+  color: var(--rz-danger);
+  border: 1px solid #fecaca;
+}
+
+/* Badge (stati) */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.badge--pending  { background: #fef3c7; color: #b45309; }
+.badge--accepted { background: #dcfce7; color: #166534; }
+.badge--counter  { background: #ede9fe; color: #5b21b6; }
+.badge--rejected { background: #fee2e2; color: #991b1b; }
+.badge--archived { background: #e5e7eb; color: #374151; }
+
+/* Card base */
+.rz-card {
+  background: var(--rz-surface);
+  border: 1px solid var(--rz-border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* Layout utility */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 12px; }
+.grid { display: grid; gap: 12px; }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 720px) {
+  .grid--2 { grid-template-columns: 1fr; }
+}
+
+/* Chat */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bubble {
+  max-width: 72%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.bubble--me {
+  background: var(--rz-violet);
+  color: #ffffff;
+  align-self: flex-end;
+}
+.bubble--them {
+  background: #f3f4f6;
+  color: #111827;
+  align-self: flex-start;
+}
+
+/* Mini bacheca */
+.mini-bacheca {
+  margin: 12px 0 20px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--rz-violet), var(--rz-orange), var(--rz-pink));
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+.mini-bacheca__title { font-weight: 800; font-size: 15px; }
+.mini-bacheca__desc {
+  font-size: 13px; 
+  color: #f3f4f6;
+
+  /* Troncamento cross-browser */
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  /* Chrome/Safari (funziona) */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;               /* ✅ aggiunto */
+  -webkit-box-orient: vertical;
+
+  /* Fallback Firefox/Edge */
+  display: block;
+  max-height: calc(1.5em * 3); /* 3 righe */
+}
+.mini-bacheca__owner { font-size: 12px; color: #e5e7eb; }
+
+/* Form */
+input, select, textarea {
+  font: inherit;
+  border: 1px solid var(--rz-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  color: #111827;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--rz-orange);
+  border-color: var(--rz-orange);
+}
+
+/* Helper */
+.text-muted { color: var(--rz-gray); }
+.link { color: var(--rz-violet); }
+.link:hover { text-decoration: underline; }
+
+/* ===== Bazar toolbar: ricerca primaria ===== */
+.bazar-toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.toolbar-label {
+  font-size: 12px; 
+  color: var(--rz-gray);
+  font-weight: 700; 
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.searchbar {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--rz-border);
+  border-radius: 999px; padding: 8px 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.searchbar__icon { font-size: 18px; opacity: .65; }
+.searchbar input {
+  border: none; outline: none; flex: 1; background: transparent;
+  padding: 6px 0;
+}
+
+/* ===== Mini-Bacheca: fascia evidente ma “secondaria” ===== */
+.mini-bacheca.mini-bacheca--compact {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 10px; padding: 12px 14px; border-radius: 14px;
+}
+.mini-bacheca__meta {
+  font-size: 12px; color: #f3f4f6; opacity: .9; margin-top: 2px;
+}
+.mini-bacheca__actions {
+  display: flex; align-items: center; gap: 8px;
+}
+.mini-bacheca__btn {
+  padding: 8px 10px; border-radius: 10px; border: none; cursor: pointer;
+  font-weight: 700;
+}
+.mini-bacheca__btn--ghost {
+  background: rgba(255,255,255,.15); color: #fff; 
+}
+.mini-bacheca__btn--ghost:hover { background: rgba(255,255,255,.22); }
+
+@media (max-width: 720px) {
+  .bazar-toolbar { gap: 8px; }
+  .mini-bacheca.mini-bacheca--compact {
+    grid-template-columns: 1fr; gap: 8px;
+  }
+}
+
+/* ===== Hero Razabym ===== */
+.hero {
+  background: linear-gradient(90deg, #111827 0%, #4c1d95 45%, #6d28d9 70%, #ec4899 100%);
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.hero__inner {
+  max-width: 1200px; margin: 0 auto; padding: 28px 16px 32px;
+  display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+}
+.hero__title {
+  font-weight: 900;
+  font-size: clamp(26px, 2.4vw + 14px, 42px);
+  line-height: 1.1;
+  letter-spacing: .2px;
+}
+.hero__accent { opacity: .9; font-style: italic; }
+.hero__subtitle {
+  margin-top: 8px; font-size: 16px; opacity: .95; max-width: 720px;
+}
+.hero__ctas { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.hero__hint {
+  margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  color: #e5e7eb; font-weight: 800; font-size: 13px;
+  padding: 10px 12px; border-radius: 12px;
+}
+
+/* Variante “light” per secondaria su sfondo scuro */
+.rz-btn--light {
+  background: #fff; color: #111827; border: 1px solid #e5e7eb;
+}
+.rz-btn--ghost {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35);
+}
+
+/* ===== Layout base Razabym (patch) ===== */
+:root{
+  --rz-maxw: 1200px;
+  --rz-pad: 16px;
+  --rz-gap: 16px;
+  --rz-radius: 12px;
+}
+
+.container{ max-width: var(--rz-maxw); margin: 0 auto; padding: 0 var(--rz-pad); }
+.rz-page{ max-width: var(--rz-maxw); margin: 0 auto; padding: var(--rz-pad); }
+
+.rz-section{ margin: 18px 0 24px; }
+.rz-title{ font-size: 22px; font-weight: 900; margin: 6px 0 4px; }
+.rz-subtitle{ font-size: 13px; color:#6b7280; margin-bottom: 10px; }
+
+/* card generica */
+.rz-card{
+  background:#fff; border:1px solid #e5e7eb; border-radius: var(--rz-radius);
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+
+/* bottoni dimensioni coerenti */
+.rz-btn{ height: 38px; padding: 0 14px; display:inline-flex; align-items:center; gap:8px; }
+.rz-btn--primary{ background: linear-gradient(90deg, var(--rz-violet), var(--rz-pink)); color:#fff; border:none; }
+.rz-btn--secondary{ background:#fff; border:1px solid #e5e7eb; color:#111827; }
+.rz-btn--ghost{ background:transparent; border:1px solid #e5e7eb; color:#111827; }
+
+/* spacing per sticky BottomNav */
+body{ padding-bottom: 72px; }
+
+/* headings in liste */
+.list-title{ font-weight:800; font-size:14px; color:#111827; }
+.list-meta{ font-size:12px; color:#6b7280; }
+
+/* === Hero CTA === */
+.rz-btn--light {
+  background:#fff; color:#111827; border:1px solid #e5e7eb;
+}
+.hero .rz-btn {
+  height:40px; padding:0 14px; font-weight:900;
+  border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,.15);
+}
+.hero .rz-btn--ghost {
+  background:transparent; color:#fff; border:1px solid rgba(255,255,255,.55);
+}
+.hero .rz-btn--ghost:hover { border-color:#fff; }
+
+/* === Hero layout === */
+.hero__inner{
+  max-width:1200px; margin:0 auto; padding:0 16px;
+  display:grid; grid-template-columns:1.1fr .9fr; gap:16px; align-items:center;
+}
+.hero__title{
+  margin:0 0 6px;
+  font-weight:900; line-height:1.15;
+  font-size: clamp(28px, 4vw, 42px); color:#fff;
+}
+.hero__accent{ color:#d8b4fe; font-style:italic; font-weight:900; }
+.hero__subtitle{
+  color:rgba(255,255,255,.92);
+  font-size:15px; max-width:60ch;
+  margin:6px 0 14px;
+}
+.hero__ctas{ display:flex; gap:10px; flex-wrap:wrap; }
+.hero__hint{
+  margin:12px 0 2px; display:flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  padding:10px 12px; border-radius:12px;
+  backdrop-filter: blur(4px); color:#fff;
+}
+@media (max-width: 900px){ .hero__inner{ grid-template-columns:1fr; } }
+
+/* Nasconde solo il bottone "Apri Inbox" nel toast della Home */
+.rz-toast__actions a.rz-toast__btn.primary { display: none !important; }
+
+/* Badge "Tuo" sovrapposto alle card */
+.own-pill{
+  position: absolute; top: 8px; right: 8px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 12px; font-weight: 900;
+  background: #6D28D9; color: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+/* ================================
+   HEADER RAZABYM - DEFINITIVO
+================================ */
+.rz-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: linear-gradient(90deg, #0f172a 0%, #1e293b 60%, #0f172a 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.rz-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* logo | nav | azioni */
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---------- Logo ---------- */
+.rz-logo-img {
+  height: 56px;   /* desktop */
+  width: auto;
+  display: block;
+}
+.rz-logo {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .rz-logo-img {
+    height: 40px; /* mobile */
+  }
+}
+
+/* ---------- Nav ---------- */
+.rz-nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.rz-link {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.rz-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.rz-link.is-active {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* ---------- Actions ---------- */
+.rz-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* + Aggiungi */
+.rz-add-btn {
+  background: linear-gradient(135deg, var(--rz-violet), var(--rz-orange));
+  color: #fff;
+  font-weight: 900;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.2s, transform 0.1s;
+}
+.rz-add-btn:hover {
+  opacity: 0.9;
+}
+.rz-add-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---------- User badge ---------- */
+.rz-userbox {
+  position: relative;
+}
+.rz-userbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.12), rgba(147, 51, 234, 0.22));
+  color: #fff;
+  border: 1px solid rgba(147, 51, 234, 0.35);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.rz-userbtn:hover {
+  background: rgba(147, 51, 234, 0.35);
+}
+
+.rz-userlabel {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.rz-userpill {
+  background: #9333ea;
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rz-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* Dropdown */
+.rz-userdropdown {
+  position: absolute;
+  right: 0;
+  margin-top: 6px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.02),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 6px;
+  z-index: 50;
+  min-width: 180px;
+}
+.rz-useritem {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  color: #111827;
+}
+.rz-useritem:hover {
+  background: rgba(147, 51, 234, 0.08);
+}
+.rz-useritem.is-active {
+  background: rgba(147, 51, 234, 0.12);
+  font-weight: 800;
+}
+
+/* Logo orizzontale Razabym */
+.rz-logo-img {
+  height: 44px;   /* su desktop */
+  width: auto;
+  display: block;
+}
+.rz-logo {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .rz-logo-img {
+    height: 32px; /* più piccolo su mobile */
+  }
+}

@@ -1,0 +1,111 @@
+/* src/styles/map.css */
+
+/* Toolbar */
+.rz-map-toolbar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  gap: 8px;
+  min-width: 260px;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  z-index: 5;
+}
+
+.rz-map-toolbar__title {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.rz-map-toolbar__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rz-map-toolbar__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.rz-filter,
+.rz-radius {
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.rz-filter.is-on,
+.rz-radius.is-on {
+  background: #7C3AED;
+  color: #fff;
+  border-color: #7C3AED;
+}
+
+.rz-sep {
+  width: 8px;
+}
+
+.btn-ghost.btn-xs,
+.btn-brand.btn-xs {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: pointer;
+}
+.btn-ghost.btn-xs.is-on {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+}
+.btn-brand.btn-xs {
+  background: linear-gradient(90deg,#7C3AED,#F59E0B);
+  color: #fff;
+  border: none;
+}
+
+/* Marker “pin” CSS (se un giorno riusi gli Advanced Markers) */
+.rz-pin {
+  width: 34px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-6px);
+}
+.rz-pin-core {
+  width: 34px;
+  height: 44px;
+  background: #7C3AED;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32"><path d="M12 0c6.627 0 12 5.373 12 12 0 8-12 20-12 20S0 20 0 12C0 5.373 5.373 0 12 0z"/></svg>') no-repeat center / contain;
+          mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32"><path d="M12 0c6.627 0 12 5.373 12 12 0 8-12 20-12 20S0 20 0 12C0 5.373 5.373 0 12 0z"/></svg>') no-repeat center / contain;
+}
+.rz-pin--donazione .rz-pin-core { background:#10B981; }
+.rz-pin--riparare .rz-pin-core { background:#EF4444; }
+.rz-pin-icon{
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #fff;
+}

@@ -1,0 +1,84 @@
+.itemview {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.back {
+  background: none;
+  border: none;
+  color: #6d28d9;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #ddd;
+  padding: 1.5rem;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.image-box {
+  aspect-ratio: 4/3;
+  background: #f9fafb;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.details h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.desc {
+  margin-bottom: 1rem;
+  color: #444;
+}
+
+.owner, .status {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+.interest {
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  background: #6d28d9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.interest:hover {
+  background: #5b21b6;
+}
+
+@media(max-width: 768px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+}

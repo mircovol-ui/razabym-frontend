@@ -1,0 +1,118 @@
+/* =========================
+   HEADER RAZABYM
+   ========================= */
+.rz-header {
+  background: #0f1121;
+  border-bottom: 2px solid #6d28d9; /* viola */
+  padding: 10px 20px;
+  color: #fff;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.rz-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.rz-logo__text {
+  font-size: 20px;
+  font-weight: 800;
+  color: #a855f7; /* viola chiaro */
+  transition: color 0.2s ease;
+}
+.rz-logo__text:hover {
+  color: #ec4899; /* rosa */
+}
+
+/* NAV */
+.rz-nav {
+  display: flex;
+  gap: 22px;
+}
+.rz-nav__link {
+  color: #f3f4f6; /* testo chiaro */
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+.rz-nav__link:hover {
+  color: #f59e0b; /* oro hover */
+}
+.rz-nav__link.active {
+  color: #ec4899; /* rosa attivo */
+  border-bottom: 2px solid #ec4899;
+}
+
+/* AZIONI (Aggiungi, Login, Logout) */
+.rz-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Bottoni */
+.rz-btn {
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+/* Primario (+ Aggiungi) */
+.rz-btn--primary {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.rz-btn--primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #9333ea, #db2777);
+}
+
+/* Secondario chiaro (Login con Google) */
+.rz-btn--light {
+  background: #f3f4f6;
+  color: #111827;
+}
+.rz-btn--light:hover {
+  background: #e5e7eb;
+}
+
+/* Fantasma (Logout) */
+.rz-btn--ghost {
+  background: transparent;
+  color: #f3f4f6;
+  border: 1px solid #6d28d9;
+}
+.rz-btn--ghost:hover {
+  background: rgba(109, 40, 217, 0.15);
+  color: #ec4899;
+}
+
+/* UTENTE */
+.rz-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rz-user__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #a855f7;
+  object-fit: cover;
+}
+.rz-user__name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fbbf24; /* oro per nome utente */
+}

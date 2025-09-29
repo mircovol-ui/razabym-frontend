@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 👇 se vuoi mantenere anche le tue regole vecchie, copiale sotto */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  padding: 0;
+}
+
+header {
+  background: #6a1b9a;
+  color: white;
+  padding: 10px;
+}

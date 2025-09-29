@@ -1,0 +1,60 @@
+# Razabym – Urban Barter MVP 2025
+
+## Manifesto Razabym
+
+La rivoluzione che porta Razabym si fonda su 4 pilastri fondamentali, che incrociati rendono **realmente possibile portare il vero baratto anche nel web**:
+
+1. **Interesse semplice come punto di partenza**  
+   - Non serve proporre subito uno scambio.  
+   - L’utente clicca su *“Mi interessa”* e l’oggetto viene messo in evidenza.  
+   - Solo quando c’è un incrocio di interessi si apre la trattativa.  
+
+2. **Scambi one-to-many**  
+   - Non più baratto “uno a uno”.  
+   - Ogni utente può proporre più oggetti in cambio di uno, parametrando il valore dello scambio.  
+   - Questo amplia enormemente le possibilità di concludere baratti reali.  
+
+3. **Bazar personale**  
+   - Ogni utente ha il proprio bazar con tutti gli oggetti disponibili.  
+   - I bazar vengono messi a confronto in affiancamento nella fase di negoziazione.  
+   - La chat si sblocca dopo l’interesse reciproco.  
+
+4. **Dimensione locale e face-to-face**  
+   - Gli scambi sono geolocalizzati e pensati per incontri di persona.  
+   - Questo evita asincronie tipiche dei mercatini social e rafforza la fiducia tra utenti.  
+
+---
+
+## Linee guida di sviluppo
+
+- **Filosofia**: il cuore del progetto è l’INTERESSE, non la proposta immediata.  
+- **Frontend**: semplice, sobrio e visivo.  
+  - La **Home Page** deve già comunicare la filosofia: una mini-mappa, call-to-action “Scopri gli oggetti vicino a te” e focus sugli interessi.  
+  - I pulsanti devono mettere subito in evidenza “Interessa” e non “Compra/Vendi”.  
+- **Backend**: robusto e modulare.  
+  - Rotte principali: `/api/items`, `/api/proposals`, `/api/conversations`.  
+  - Gestione di proposte, controproposte e chat già prevista in MVP.  
+
+---
+
+## Roadmap MVP
+
+1. **Bazar personale** con inserimento oggetti + immagini (Cloudinary).  
+2. **Mappa** con marker personalizzati per stato oggetto (Baratto / Dono / Da riparare).  
+3. **Interesse** come azione base (toggle interesse).  
+4. **Inbox** con proposte ricevute/inviate.  
+5. **Chat** tra bazar (attiva solo con interesse reciproco).  
+6. **Negoziazione** con proposte e controproposte one-to-many.  
+7. **Feedback** post scambio (step successivo a MVP).  
+
+---
+
+## Obiettivo
+
+Razabym non è un mercatino.  
+Razabym non è un social marketplace.  
+Razabym è il **primo vero sito di baratto urbano**, gratuito e inclusivo, che riporta nel digitale la logica del baratto faccia a faccia.
+
+---
+
+✍️ Documento aggiornato: **Settembre 2025**

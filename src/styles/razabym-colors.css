@@ -1,0 +1,56 @@
+/* ===============================
+   Razabym Brand Colors 2025
+   =============================== */
+:root {
+  /* Brand principale */
+  --rz-viola: #6D28D9;       /* Viola profondo */
+  --rz-viola-light: #8B5CF6; /* Per hover o sfumature */
+  --rz-viola-dark: #4C1D95;  /* Per bottoni su sfondo chiaro */
+
+  /* Stati speciali */
+  --rz-verde: #22C55E;       /* Conferma / Dono (verde acceso ma leggibile) */
+  --rz-verde-dark: #15803D;
+
+  --rz-giallo: #FDE047;      /* Da riparare (giallo soft) */
+  --rz-giallo-dark: #CA8A04;
+
+  --rz-rosso: #EF4444;       /* Rifiuto / errore */
+  --rz-rosso-dark: #B91C1C;
+
+  /* Neutri */
+  --rz-bg: #F9FAFB;          /* Sfondo pagina */
+  --rz-card: #FFFFFF;        /* Card e pannelli */
+  --rz-border: #E5E7EB;      /* Bordini */
+  --rz-text: #111827;        /* Testo base */
+  --rz-muted: #6B7280;       /* Testo secondario */
+}
+
+/* ===============================
+   Esempi di utilizzo
+   =============================== */
+.rz-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--rz-border);
+  background: var(--rz-viola);
+  color: #fff;
+  transition: background 0.2s ease;
+}
+.rz-btn:hover {
+  background: var(--rz-viola-light);
+}
+
+.rz-badge-baratto {
+  background: #E0EAFF;
+  color: var(--rz-viola-dark);
+}
+.rz-badge-dono {
+  background: #E8FEEA;
+  color: var(--rz-verde-dark);
+}
+.rz-badge-riparare {
+  background: #FEF9C3;
+  color: var(--rz-giallo-dark);
+}

@@ -1,0 +1,48 @@
+/* Pulsanti generici Razabym */
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+
+/* Brand: viola/oro */
+.btn-brand {
+  background: linear-gradient(90deg, #6a1b9a, #f57c00);
+  color: #fff;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.btn-brand:hover {
+  opacity: 0.9;
+}
+
+/* Ghost: contorno grigio, testo scuro */
+.btn-ghost {
+  background: #fff;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.btn-ghost:hover {
+  background: #f9f9f9;
+}
+
+/* XS variant */
+.btn-xs {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+/* Utility: disabilitato */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

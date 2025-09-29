@@ -1,0 +1,129 @@
+.scambio-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.rz-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.scambio-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 16px;
+}
+
+/* Colonne */
+.scambio-col {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Chat con gradiente */
+.scambio-col.chat {
+  background: linear-gradient(180deg, #f9f5ff, #fff0f6);
+}
+
+/* Chat box */
+.chat-box {
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.msg {
+  margin-bottom: 6px;
+}
+.msg strong {
+  font-size: 13px;
+  margin-right: 4px;
+}
+.msg-system {
+  color: #666;
+  font-style: italic;
+}
+
+/* Form chat */
+.chat-form {
+  display: flex;
+  gap: 6px;
+}
+.chat-form input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.chat-form button {
+  background: #9b4de3;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Items grid */
+.rz-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.rz-item-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  text-align: center;
+  padding: 8px;
+}
+.rz-item-card img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+.rz-item-info {
+  margin-top: 4px;
+}
+.rz-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  margin-top: 2px;
+}
+.rz-baratto {
+  background: #fde68a;
+}
+.rz-dono {
+  background: #86efac;
+}
+.rz-riparare {
+  background: #fca5a5;
+}
+
+.rz-empty {
+  font-size: 13px;
+  color: #777;
+}
+
+.scambio-footer {
+  margin-top: 20px;
+  text-align: center;
+}
+.btn-back {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #f472b6;
+  color: #fff;
+  text-decoration: none;
+}
